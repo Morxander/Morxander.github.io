@@ -1,0 +1,80 @@
+baseURL = 'https://www.morad-edwar.com/'
+title = 'Morad Edwar'
+enableRobotsTXT = true
+
+[languages.en]
+locale = 'en-US'
+
+[module.hugoVersion]
+min = '0.170.0'
+
+[[module.imports]]
+path = 'github.com/hugo-sid/hugo-blog-awesome/v2'
+
+[permalinks.page]
+blog = '/blog/:year/:month/:day/:slugorcontentbasename'
+
+[uglyURLs]
+blog = true
+
+[markup.goldmark.extensions]
+linkify = false
+
+[markup.goldmark.extensions.extras.superscript]
+enable = true
+
+[markup.goldmark.extensions.typographer]
+disable = true
+
+[markup.highlight]
+noClasses = false
+
+[outputs]
+home = ['HTML']
+section = ['HTML']
+
+[mediaTypes.'application/atom+xml']
+suffixes = ['xml']
+
+[outputFormats.Atom]
+mediaType = 'application/atom+xml'
+baseName = 'feed'
+isPlainText = true
+rel = 'alternate'
+
+[outputFormats.BlogSitemap]
+mediaType = 'application/xml'
+baseName = 'sitemap'
+isPlainText = true
+notAlternative = true
+
+[params]
+description = 'Just another human'
+sitename = 'Morad Edwar'
+mainSections = ['blog']
+defaultColor = 'auto'
+
+[params.author]
+name = 'Morad Edwar'
+intro = 'Morad Edwar'
+description = 'Just another human'
+avatar = 'images/morad-edwar.jpeg'
+
+[[params.socialIcons]]
+name = 'github'
+url = 'https://github.com/Morxander'
+
+[[params.socialIcons]]
+name = 'rss'
+title = 'Atom feed'
+url = '/blog/feed.xml'
+
+[[menus.main]]
+name = 'Posts'
+pageRef = '/blog'
+weight = 10
+
+[[menus.main]]
+name = 'About'
+pageRef = '/about'
+weight = 20

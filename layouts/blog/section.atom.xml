@@ -1,0 +1,22 @@
+{{- $feed := .OutputFormats.Get "Atom" -}}
+{{- $blog := .OutputFormats.Get "HTML" -}}
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>{{ $feed.Permalink | html }}</id>
+  <title>{{ site.Title | html }}</title>
+  <subtitle>{{ site.Params.description | html }}</subtitle>
+  <link rel="self" href="{{ $feed.Permalink | html }}" type="application/atom+xml" />
+  <link rel="alternate" href="{{ $blog.Permalink | html }}" type="text/html" />
+  <updated>{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}</updated>
+  <author><name>{{ site.Params.author.name | html }}</name></author>
+  {{- range .RegularPages.ByDate.Reverse }}
+  <entry>
+    <id>{{ .Permalink | strings.TrimSuffix ".html" | html }}</id>
+    <title>{{ .Title | html }}</title>
+    <link rel="alternate" href="{{ .Permalink | html }}" type="text/html" />
+    <published>{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}</published>
+    <updated>{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}</updated>
+    <content type="html" xml:base="{{ .Permalink | html }}">{{ .Content | html }}</content>
+  </entry>
+  {{- end }}
+</feed>

@@ -1,1 +1,5 @@
 blog_server/
+/AGENTS.md
+/public/
+/resources/_gen/
+/.hugo_build.lock
