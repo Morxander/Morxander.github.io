@@ -65,6 +65,10 @@ name = 'github'
 url = 'https://github.com/Morxander'
 
 [[params.socialIcons]]
+name = 'linkedin'
+url = 'https://www.linkedin.com/in/moradedwar/'
+
+[[params.socialIcons]]
 name = 'rss'
 title = 'Atom feed'
 url = '/blog/feed.xml'

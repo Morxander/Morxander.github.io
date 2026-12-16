@@ -1,0 +1,43 @@
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.post-tags-label {
+  color: $gray;
+  margin-right: 0.1rem;
+}
+
+.post-tag {
+  padding: 0.08rem 0.55rem;
+  border: 1px solid $smoke;
+  border-radius: 999px;
+  background-color: $toc-bg;
+  color: $text-base-color;
+  font-size: $small-font-size;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.post-tag:hover,
+.post-tag:focus {
+  color: $text-link-blue-active;
+  border-color: $text-link-blue-active;
+}
+
+html.dark .post-tag {
+  border-color: $dark-smoke;
+  background-color: $dark-toc-bg;
+  color: $dark-text-base-color;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not(.light) .post-tag {
+    border-color: $dark-smoke;
+    background-color: $dark-toc-bg;
+    color: $dark-text-base-color;
+  }
+}
