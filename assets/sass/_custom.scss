@@ -41,3 +41,19 @@ html.dark .post-tag {
     color: $dark-text-base-color;
   }
 }
+
+.overflow-table {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.overflow-table table {
+  width: max-content;
+  min-width: 100%;
+}
+
+.overflow-table th,
+.overflow-table td {
+  white-space: nowrap;
+}
