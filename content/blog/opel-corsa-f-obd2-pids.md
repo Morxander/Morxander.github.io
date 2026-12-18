@@ -2,7 +2,7 @@
 title: "Custom OBD2 PIDs for Opel Corsa F (2020, 1.2 Turbo Automatic)"
 date: "2026-12-16T00:00:00+01:00"
 slug: opel-corsa-f-obd2-pids
-description: "Custom OBD2 PIDs for fuel level and odometer on a 2020 Opel Corsa F 1.2 Turbo Automatic."
+description: "Custom OBD2 PIDs for fuel level and odometer on a 2020 Opel Corsa F 1.2 Turbo Automatic, with formulas and Home Assistant notes."
 tags:
   - OBD2
   - Home Assistant

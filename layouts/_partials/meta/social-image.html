@@ -1,0 +1,16 @@
+{{- $image := .Params.image -}}
+{{- if not $image -}}
+  {{- with .Params.images -}}
+    {{- $image = index . 0 -}}
+  {{- end -}}
+{{- end -}}
+{{- if $image -}}
+  {{- with $.Resources.GetMatch $image -}}
+    {{- $image = .RelPermalink -}}
+  {{- end -}}
+{{- else if and .IsPage (eq .Section "blog") -}}
+  {{- $image = printf "/blog/og/%s-v2.png" (.Slug | urlize) -}}
+{{- end -}}
+{{- if $image -}}
+  {{- return ($image | absURL) -}}
+{{- end -}}

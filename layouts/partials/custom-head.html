@@ -1,0 +1,12 @@
+{{- with partial "meta/social-image.html" . -}}
+<meta itemprop="image" content="{{ . }}">
+<meta property="og:image" content="{{ . }}">
+<meta property="og:image:secure_url" content="{{ . }}">
+{{- $hasHeaderImage := or $.Params.image $.Params.images -}}
+{{- if not $hasHeaderImage }}
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+{{- end }}
+<meta property="og:image:alt" content="Social preview image for {{ $.Title }}">
+{{- end -}}
